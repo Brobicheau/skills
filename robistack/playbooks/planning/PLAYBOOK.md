@@ -8,7 +8,7 @@ For a new proposal, choose its depth, follow the sketch or spec section, then se
 
 - **Proposal** is the umbrella output: either depth below, before approval.
 - **Sketch** is the lightweight depth: intended behavior, focused diff, tradeoff, and verification; it stays in conversation unless a file is useful or requested.
-- **Spec** is the file-backed depth: concrete Types, Interfaces, and Layout plus deliverables, acceptance checks, risks, and estimates, written to `specs/<name>.md` via the selected template.
+- **Spec** is the file-backed depth: concrete Types, Interfaces, and Layout plus deliverables, acceptance checks, risks, and estimates, written to the [spec location](#spec-location) via the selected template.
 
 ## Choose depth
 
@@ -165,7 +165,7 @@ Choose the format for the current proposal, then read only its template:
 - [ADR](references/templates/adr.md) for architecture decisions.
 - [RFC](references/templates/rfc.md) for larger proposals.
 
-Write the draft to the explicitly requested path, or default to `specs/<descriptive-name>.md`, and mark its approval state accurately. Use established repository conventions for durable ADRs and [domain modeling](../domain-modeling/PLAYBOOK.md) for glossary/decision-record work.
+Write the draft to the explicitly requested path, or default to the [spec location](#spec-location), and mark its approval state accurately. Use established repository conventions for durable ADRs and [domain modeling](../domain-modeling/PLAYBOOK.md) for glossary/decision-record work.
 
 **Transition:** Spec produced → REFINE
 
@@ -193,7 +193,7 @@ Run completeness check:
 
 **If any criterion fails:** Return to dialogue. "To finalize, I need clarity on: [failing criteria]."
 
-Present the written spec and its consequential choices, then wait for explicit approval. Assigned open questions must be non-blocking; unresolved implementation-contract choices return to clarification. Estimates express uncertainty rather than promises; use the [estimation guidance](references/estimation.md).
+Present the written spec and its consequential choices, then collect approval through [Plannotator review](#plannotator-review) when available, otherwise wait for explicit approval in conversation. Assigned open questions must be non-blocking; unresolved implementation-contract choices return to clarification. Estimates express uncertainty rather than promises; use the [estimation guidance](references/estimation.md).
 
 **Transition:** All criteria pass + user approval → DONE
 
@@ -210,7 +210,7 @@ When reporting the approved, completed spec, read and use the [final-response te
 #### Write Spec to File (MANDATORY)
 
 1. Derive filename from feature/decision name (kebab-case) when no path was supplied.
-2. Write or finalize the spec at the explicitly requested path, or default to `specs/<filename>.md`. Explicit paths may be nested or outside that directory.
+2. Write or finalize the spec at the explicitly requested path, or default to the [spec location](#spec-location).
 3. Confirm: `Spec written to: <actual path>`
 
 Follow [approval](#approval) for the selected task's stopping condition.
@@ -240,9 +240,36 @@ When scope creeps:
 | ------------------------------------------------- | -------------------------- |
 | [technical-debt.md](references/technical-debt.md) | Evaluating refactoring ROI |
 
+## Spec location
+
+Specs live outside the repository so they never dirty the working tree. Default path: `~/.agents/specs/<repo-name>/<spec-name>.md`.
+
+- `<repo-name>` is the basename of the main checkout, even from a linked worktree: `basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`. Outside a git repository, use the basename of the working directory.
+- `<spec-name>` is a descriptive kebab-case name derived from the feature or decision.
+- Create the directory with `mkdir -p`. Expand `~` to an absolute path when reporting, running commands, or opening the file.
+- An explicit path from the user or repository rules overrides the default.
+- Never write a spec to `specs/` in the repository unless the user asks for it.
+
+## Plannotator review
+
+Whenever a spec or other proposal is written to a file, open it for review yourself; do not ask the user to run a command or paste feedback. Follow the `plannotator-annotate` skill and run, from the project root:
+
+```bash
+plannotator annotate <spec-path> --gate --json
+```
+
+`--gate` adds the Approve button. Without it, annotate only returns feedback.
+
+- Launch it right after the draft passes the completeness check, and tell the user it is open before the command blocks.
+- **Annotations returned:** treat them as change requests. Revise the spec, then reopen it for another round.
+- **`"decision": "approved"`:** the spec is approved. Carry any `feedback` notes into the work as guidance, and do not revise the spec over them.
+- **Closed without feedback:** say so, and ask whether to treat the spec as approved.
+- **Command missing or fails:** report it once, then fall back to presenting the spec in conversation and waiting for explicit approval.
+- Sketches kept in conversation have no file, so they skip this step.
+
 ## Approval
 
-Present the complete proposal and ask for approval. **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
+Present the complete proposal and ask for approval; for a written spec, use [Plannotator review](#plannotator-review). **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
 
 Done means the proposal is understandable, acceptance is testable, material unknowns are explicit, and the approval state is accurately reported.
 

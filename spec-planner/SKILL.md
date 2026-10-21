@@ -178,6 +178,8 @@ Run completeness check:
 
 **If any criterion fails:** Return to dialogue. "To finalize, I need clarity on: [failing criteria]."
 
+**Plannotator review:** Once the written spec passes the check, open it yourself with the `plannotator-annotate` skill: `plannotator annotate <spec-path> --gate --json` (`--gate` adds the Approve button). Say the review is open before the command blocks. Treat returned annotations as change requests: revise, then reopen. Treat `"decision": "approved"` as approval and carry any `feedback` notes forward without revising the spec over them. If the session closes without feedback, ask whether to treat the spec as approved. If `plannotator` is missing or fails, report it once and fall back to presenting the spec in conversation. Never ask the user to run the command or paste feedback.
+
 **Transition:** All criteria pass + user approval → DONE
 
 ---
@@ -222,8 +224,8 @@ Open Questions:
 ### Write Spec to File (MANDATORY)
 
 1. Derive filename from feature/decision name (kebab-case)
-2. Write spec to `specs/<filename>.md`
-3. Confirm: `Spec written to: specs/<filename>.md`
+2. Write spec to `~/.agents/specs/<repo-name>/<filename>.md`, unless the user or repo rules give an explicit path. `<repo-name>` is the basename of the main checkout, even from a linked worktree: `basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"` (use the working directory's basename outside git). Run `mkdir -p` on the directory. Never write specs into the repo's `specs/` unless asked.
+3. Confirm: `Spec written to: <absolute path>`
 
 ---
 

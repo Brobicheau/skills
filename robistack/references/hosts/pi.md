@@ -4,7 +4,7 @@ Users invoke `/skill:robistack` with the task, such as `/skill:robistack triage 
 
 Pi stops descending a skill directory when it finds `SKILL.md`. Robistack has one root `SKILL.md`; its playbooks and references are plain Markdown files loaded on demand. Install the whole `robistack/` directory under a skill search root, including `~/.agents/skills`.
 
-Use the installed structured question extension if exposed; otherwise ask focused questions in conversation. Plannotator is optional and its currently exposed tools determine which review surfaces are available.
+Use the installed structured question extension if exposed; otherwise ask focused questions in conversation. Plannotator is invoked through its CLI from Bash (`plannotator annotate` for specs, `plannotator review` before pushes), so it does not depend on exposed tools. Run those commands yourself.
 
 ## Delegation with pi-subagents
 
