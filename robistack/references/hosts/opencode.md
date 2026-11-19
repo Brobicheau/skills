@@ -2,7 +2,7 @@
 
 Users invoke `@robistack` with the task, such as `@robistack triage PR 123`. The single entry point is explicit-only. Internal routing reads linked playbooks directly. This loads instructions for the task; it does not create a persistent host mode.
 
-Use `question` for decisions. Use the available Plannotator tools for requested artifact review. Discover deferred tools with the host catalog when present, rather than guessing tool names.
+Use `question` for decisions. Use the available Plannotator tools for requested artifact review. Plans, annotate targets, and Inbox bodies go through the Before review prose cleanup first, as the entry's Review artifacts rule requires. Discover deferred tools with the host catalog when present, rather than guessing tool names.
 
 ## Delegation
 

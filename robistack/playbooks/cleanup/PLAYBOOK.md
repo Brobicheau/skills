@@ -14,6 +14,10 @@ Use independent report-only review for code/comments when it adds confidence, fo
 
 The implementation owner evaluates findings and applies accepted in-scope changes. Preserve behavior and useful constraints. Report material accepted/rejected findings and unresolved blockers, not a deletion-count target.
 
+## Before review
+
+Before opening agent-written prose for review (a spec or proposal for Plannotator annotate, a tour, a plan submission, an Inbox message or guide), run [prose cleanup](#prose-cleanup) on the artifact alone. The review step authorizes applying accepted edits to artifacts the agent drafted, unlike [Refine](../planning/PLAYBOOK.md#refine), which stays proposal-only for an existing spec. Technical meaning, requirements, quotations, code, and diagrams stay intact. Report substantive ambiguity to the reviewer instead of choosing a new requirement. Rerun the pass on every revised round before reopening.
+
 ## Code cleanup
 
 Resolve the actual comparison base and include relevant local changes. Read the scoped diff and surrounding contracts. Look for unnecessary wrappers, abnormal defensive checks inside trusted boundaries, catch-all fallbacks, casts that conceal type errors, deep nesting, and code that conflicts with local conventions. Run [Coding standards: Find](../coding-standards/PLAYBOOK.md#find) and check the scoped diff against those standards as its [Apply](../coding-standards/PLAYBOOK.md#apply) section describes.

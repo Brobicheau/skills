@@ -260,8 +260,8 @@ plannotator annotate <spec-path> --gate --json
 
 `--gate` adds the Approve button. Without it, annotate only returns feedback.
 
-- Launch it right after the draft passes the completeness check, and tell the user it is open before the command blocks.
-- **Annotations returned:** treat them as change requests. Revise the spec, then reopen it for another round.
+- Run [Before review](../cleanup/PLAYBOOK.md#before-review) on the draft after it passes the completeness check, then launch it, and tell the user it is open before the command blocks.
+- **Annotations returned:** treat them as change requests. Revise the spec, rerun [Before review](../cleanup/PLAYBOOK.md#before-review), then reopen it for another round.
 - **`"decision": "approved"`:** the spec is approved. Carry any `feedback` notes into the work as guidance, and do not revise the spec over them.
 - **Closed without feedback:** say so, and ask whether to treat the spec as approved.
 - **Command missing or fails:** report it once, then fall back to presenting the spec in conversation and waiting for explicit approval.
