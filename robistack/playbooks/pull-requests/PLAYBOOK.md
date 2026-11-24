@@ -18,7 +18,15 @@ Report publication and watcher startup separately. A watcher failure does not un
 
 ## Pre-push Plannotator review
 
-Every push of agent-made changes, whether first publication, a feedback fix, or CI repair, is preceded by a Plannotator code review of the exact change being pushed. Run it yourself with the `plannotator-review` skill; never ask the user to run it. Review comes after verification and cleanup and before `git push`, so feedback costs no remote churn.
+Every push of agent-made changes, whether first publication, a feedback fix, or CI repair, is preceded by a code review of the exact change being pushed. Run it yourself; never ask the user to run it. Review comes after verification and cleanup and before `git push`, so feedback costs no remote churn.
+
+Inside Rex (`REX_BLOCK` set), follow [plannotator-tui reviews](../../references/plannotator-tui.md) and run `plannotator-tui rex review` with the scope matching what will be pushed. Say the review is open and end the turn. The reviewer's notes arrive as your next message.
+
+- **Notes returned:** treat them as change requests. Fix them, rerun verification and affected cleanup, commit, and reopen the review.
+- **No Approve in this review:** push only after the user explicitly says to approve or push. Notes carried by an approval are guidance; do not rework the change over them.
+- **Pane closed with no message, or the launch fails:** do not push. Ask whether to push anyway, or retry with the web fallback below.
+
+Outside Rex, follow the `plannotator-review` skill:
 
 ```bash
 plannotator review --json --diff-type <type> [--base <ref>]

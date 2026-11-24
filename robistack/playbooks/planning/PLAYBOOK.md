@@ -252,7 +252,11 @@ Specs live outside the repository so they never dirty the working tree. Default 
 
 ## Plannotator review
 
-Whenever a spec or other proposal is written to a file, open it for review yourself; do not ask the user to run a command or paste feedback. Follow the `plannotator-annotate` skill and run, from the project root:
+Whenever a spec or other proposal is written to a file, open it for review yourself; do not ask the user to run a command or paste feedback.
+
+Inside Rex (`REX_BLOCK` set), follow [plannotator-tui reviews](../../references/plannotator-tui.md) and run `plannotator-tui rex open <absolute-spec-path> --gate`. The decision arrives as your next message, and the bullets below apply to it.
+
+Outside Rex, follow the `plannotator-annotate` skill and run, from the project root:
 
 ```bash
 plannotator annotate <spec-path> --gate --json
@@ -262,9 +266,9 @@ plannotator annotate <spec-path> --gate --json
 
 - Run [Before review](../cleanup/PLAYBOOK.md#before-review) on the draft after it passes the completeness check, then launch it, and tell the user it is open before the command blocks.
 - **Annotations returned:** treat them as change requests. Revise the spec, rerun [Before review](../cleanup/PLAYBOOK.md#before-review), then reopen it for another round.
-- **`"decision": "approved"`:** the spec is approved. Carry any `feedback` notes into the work as guidance, and do not revise the spec over them.
+- **Approved (`"decision": "approved"` or an approval message):** the spec is approved. Carry any `feedback` notes into the work as guidance, and do not revise the spec over them.
 - **Closed without feedback:** say so, and ask whether to treat the spec as approved.
-- **Command missing or fails:** report it once, then fall back to presenting the spec in conversation and waiting for explicit approval.
+- **Command missing or fails:** report it once. Inside Rex, use the web fallback above; if that also fails, present the spec in conversation and wait for explicit approval.
 - Sketches kept in conversation have no file, so they skip this step.
 
 ## Approval

@@ -16,7 +16,7 @@ The implementation owner evaluates findings and applies accepted in-scope change
 
 ## Before review
 
-Before opening agent-written prose for review (a spec or proposal for Plannotator annotate, a tour, a plan submission, an Inbox message or guide), run [prose cleanup](#prose-cleanup) on the artifact alone. The review step authorizes applying accepted edits to artifacts the agent drafted, unlike [Refine](../planning/PLAYBOOK.md#refine), which stays proposal-only for an existing spec. Technical meaning, requirements, quotations, code, and diagrams stay intact. Report substantive ambiguity to the reviewer instead of choosing a new requirement. Rerun the pass on every revised round before reopening.
+Before opening agent-written prose for review (a spec, proposal, or tour opened in [plannotator-tui](../../references/plannotator-tui.md) or Plannotator annotate, a plan submission, an Inbox message), run [prose cleanup](#prose-cleanup) on the artifact alone. The review step authorizes applying accepted edits to artifacts the agent drafted, unlike [Refine](../planning/PLAYBOOK.md#refine), which stays proposal-only for an existing spec. Technical meaning, requirements, quotations, code, and diagrams stay intact. Report substantive ambiguity to the reviewer instead of choosing a new requirement. Rerun the pass on every revised round before reopening.
 
 ## Code cleanup
 
