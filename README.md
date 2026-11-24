@@ -14,6 +14,7 @@ Skills live in their own directories with a `SKILL.md` entry point and supportin
 | `conventional-commits`             | Conventional commit guidance for commit messages.                                                                      |
 | `go-test-effectiveness`            | Design and review Go tests for meaningful fault detection.                                                             |
 | `mise-dotfiles`                    | Update the dotfiles and machine setup managed through `~/.config/mise` (tools, packages, tracking, sync).              |
+| `one-shot-existing-ticket-and-pr`  | Implement a small change for an existing Jira ticket, then push a branch and open a draft PR.                          |
 | `service-design`                   | Blueprint for designing and refactoring modular Go services.                                                           |
 | `show-complexity`                  | Visualize essential and accidental complexity and evaluate worthwhile simplifications.                                 |
 | `spec-planner`                     | Turn vague feature ideas into implementation-ready specs.                                                              |
