@@ -1,5 +1,7 @@
 # Autonomous run
 
+For a standing program coordinated across many agents and PRs, use [Orchestrate](../orchestrate/PLAYBOOK.md) instead.
+
 Autonomy operates inside an approved sketch/spec, scope, and delivery authority. "Keep going" does not by itself approve a new implementation shape, a merge, or unrelated external actions.
 
 1. Establish the goal, observable completion predicate, resource/time budget, delivery target, and decisions still requiring the user.

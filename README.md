@@ -23,19 +23,19 @@ Skills live in their own directories with a `SKILL.md` entry point and supportin
 
 The following skills have been moved to `deprecated/` and are no longer actively maintained:
 
-| Skill              | Purpose                                                                                             |
-| ------------------ | --------------------------------------------------------------------------------------------------- |
-| `atlas-cli`        | Query Jira and Confluence through the `atlas` CLI.                                                  |
-| `atlassian-api`    | Read-only Jira/Confluence access through bundled `curl` + `jq` helpers.                             |
-| `build-skill`      | Reference kit for creating and validating new skills.                                               |
-| `gradle`           | Run Gradle tasks with concise, high-signal output.                                                  |
-| `index-knowledge`  | Generate hierarchical `AGENTS.md` knowledge bases for repositories.                                 |
-| `librarian`        | Research open-source libraries and inspect repository internals.                                    |
-| `mermaid`          | Guidance and validation tooling for Mermaid diagrams.                                               |
-| `prime-flow`       | Phase-gated development workflow with domain modeling, Plannotator review, and hard approval gates. |
-| `spec-planner`     | Turn vague feature ideas into implementation-ready specs.                                           |
-| `visual-explainer` | Generate self-contained HTML explainers, diagrams, diff reviews, and slide decks.                   |
-| `zellij-tasks`     | Manage long-running terminal tasks in Zellij.                                                       |
+| Skill              | Purpose                                                                           |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `atlas-cli`        | Query Jira and Confluence through the `atlas` CLI.                                |
+| `atlassian-api`    | Read-only Jira/Confluence access through bundled `curl` + `jq` helpers.           |
+| `build-skill`      | Reference kit for creating and validating new skills.                             |
+| `gradle`           | Run Gradle tasks with concise, high-signal output.                                |
+| `index-knowledge`  | Generate hierarchical `AGENTS.md` knowledge bases for repositories.               |
+| `librarian`        | Research open-source libraries and inspect repository internals.                  |
+| `mermaid`          | Guidance and validation tooling for Mermaid diagrams.                             |
+| `prime-flow`       | Phase-gated development workflow with domain modeling and hard approval gates.    |
+| `spec-planner`     | Turn vague feature ideas into implementation-ready specs.                         |
+| `visual-explainer` | Generate self-contained HTML explainers, diagrams, diff reviews, and slide decks. |
+| `zellij-tasks`     | Manage long-running terminal tasks in Zellij.                                     |
 
 ## Repository layout
 

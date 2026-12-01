@@ -193,7 +193,7 @@ Run completeness check:
 
 **If any criterion fails:** Return to dialogue. "To finalize, I need clarity on: [failing criteria]."
 
-Present the written spec and its consequential choices, then collect approval through [Plannotator review](#plannotator-review) when available, otherwise wait for explicit approval in conversation. Assigned open questions must be non-blocking; unresolved implementation-contract choices return to clarification. Estimates express uncertainty rather than promises; use the [estimation guidance](references/estimation.md).
+Present the written spec and its consequential choices, then collect approval through [Spec approval](#spec-approval). Assigned open questions must be non-blocking; unresolved implementation-contract choices return to clarification. Estimates express uncertainty rather than promises; use the [estimation guidance](references/estimation.md).
 
 **Transition:** All criteria pass + user approval → DONE
 
@@ -250,30 +250,20 @@ Specs live outside the repository so they never dirty the working tree. Default 
 - An explicit path from the user or repository rules overrides the default.
 - Never write a spec to `specs/` in the repository unless the user asks for it.
 
-## Plannotator review
+## Spec approval
 
-Whenever a spec or other proposal is written to a file, open it for review yourself; do not ask the user to run a command or paste feedback.
+Whenever a spec or other proposal is written to a file, ask for approval yourself; do not ask the user to run a command or paste feedback.
 
-Inside Rex (`REX_BLOCK` set), follow [plannotator-tui reviews](../../references/plannotator-tui.md) and run `plannotator-tui rex open <absolute-spec-path> --gate`. The decision arrives as your next message, and the bullets below apply to it.
+Run [Before review](../cleanup/PLAYBOOK.md#before-review) on the draft after it passes the completeness check. Then send an Inbox question that gives the absolute spec path and the consequential choices, and offers approve or change requests. Use the host's structured question tool when the Inbox is unavailable, and ask in conversation when neither exists. Tell the user the question is open and wait for the answer.
 
-Outside Rex, follow the `plannotator-annotate` skill and run, from the project root:
-
-```bash
-plannotator annotate <spec-path> --gate --json
-```
-
-`--gate` adds the Approve button. Without it, annotate only returns feedback.
-
-- Run [Before review](../cleanup/PLAYBOOK.md#before-review) on the draft after it passes the completeness check, then launch it, and tell the user it is open before the command blocks.
-- **Annotations returned:** treat them as change requests. Revise the spec, rerun [Before review](../cleanup/PLAYBOOK.md#before-review), then reopen it for another round.
-- **Approved (`"decision": "approved"` or an approval message):** the spec is approved. Carry any `feedback` notes into the work as guidance, and do not revise the spec over them.
-- **Closed without feedback:** say so, and ask whether to treat the spec as approved.
-- **Command missing or fails:** report it once. Inside Rex, use the web fallback above; if that also fails, present the spec in conversation and wait for explicit approval.
+- **Change requests:** revise the spec, rerun [Before review](../cleanup/PLAYBOOK.md#before-review), then ask again.
+- **Approved:** the spec is approved. Carry any notes in the answer into the work as guidance, and do not revise the spec over them.
+- **No answer, or the question cannot be delivered:** say so, and ask whether to treat the spec as approved. Silence is not approval.
 - Sketches kept in conversation have no file, so they skip this step.
 
 ## Approval
 
-Present the complete proposal and ask for approval; for a written spec, use [Plannotator review](#plannotator-review). **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
+Present the complete proposal and ask for approval; for a written spec, use [Spec approval](#spec-approval). **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
 
 Done means the proposal is understandable, acceptance is testable, material unknowns are explicit, and the approval state is accurately reported.
 

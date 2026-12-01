@@ -4,7 +4,7 @@ Users invoke `/skill:robistack` with the task, such as `/skill:robistack triage 
 
 Pi stops descending a skill directory when it finds `SKILL.md`. Robistack has one root `SKILL.md`; its playbooks and references are plain Markdown files loaded on demand. Install the whole `robistack/` directory under a skill search root, including `~/.agents/skills`.
 
-Use the installed structured question extension if exposed; otherwise ask focused questions in conversation. Reviews run from Bash, so they do not depend on exposed tools. Inside Rex (`REX_BLOCK` set), use `plannotator-tui rex open` for specs and tours and `plannotator-tui rex review` before pushes, as [plannotator-tui reviews](../plannotator-tui.md) describes. Elsewhere, use the web CLI (`plannotator annotate`, `plannotator review`). Run those commands yourself. Spec and tour files go through the Before review prose cleanup before `plannotator annotate`, as the entry's Review artifacts rule requires.
+Use the installed structured question extension if exposed; otherwise ask focused questions in conversation. Ask for push and spec approval as the pre-push approval and spec approval sections describe. Spec and tour files go through the Before review prose cleanup first, as the entry's Review artifacts rule requires.
 
 ## Delegation with pi-subagents
 

@@ -2,7 +2,7 @@
 
 Users invoke `@robistack` with the task, such as `@robistack triage PR 123`. The single entry point is explicit-only. Internal routing reads linked playbooks directly. This loads instructions for the task; it does not create a persistent host mode.
 
-Use `question` for decisions. Inside Rex (`REX_BLOCK` set), run every review through `plannotator-tui` from the shell, as [plannotator-tui reviews](../plannotator-tui.md) describes; use the available Plannotator tools only outside Rex. Use the Inbox for questions, not reviews. Plans, annotate targets, and Inbox bodies go through the Before review prose cleanup first, as the entry's Review artifacts rule requires. Discover deferred tools with the host catalog when present, rather than guessing tool names.
+Use `question` for decisions. Send review and approval requests as Inbox questions when the Inbox is available, as the pre-push approval and spec approval sections describe. Plans, specs, tours, and Inbox bodies go through the Before review prose cleanup first, as the entry's Review artifacts rule requires. Discover deferred tools with the host catalog when present, rather than guessing tool names.
 
 ## Delegation
 

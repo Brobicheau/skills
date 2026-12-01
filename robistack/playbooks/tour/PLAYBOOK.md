@@ -35,8 +35,8 @@ Select the subject:
 
 ## Delivery
 
-Write one Markdown file with Mermaid diagrams at the path the user names. Otherwise use a task-specific temporary path outside the repository. Run [Before review](../cleanup/PLAYBOOK.md#before-review) on it, then open it. Inside Rex (`REX_BLOCK` set), follow [plannotator-tui reviews](../../references/plannotator-tui.md) and run `plannotator-tui rex open <absolute-path>`. Otherwise use the host's Plannotator annotate tool when available. If neither is available, give the file path and say it was not opened.
+Write one Markdown file with Mermaid diagrams at the path the user names. Otherwise use a task-specific temporary path outside the repository. Run [Before review](../cleanup/PLAYBOOK.md#before-review) on it, then give the user its absolute path.
 
-Produce an HTML page or a PR body only when the user asks for one. A request for a guided review of a change is a tour file opened for review, plus `plannotator-tui rex review` of the change inside Rex, not an Inbox guide. Writing to a PR or any other remote is publication and needs explicit authority.
+Produce an HTML page or a PR body only when the user asks for one. A request for a guided review of a change is a tour file for that change, not an Inbox guide. Writing to a PR or any other remote is publication and needs explicit authority.
 
 Report the path, the pinned revision or range, and the coverage result for a change tour.
